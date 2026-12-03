@@ -253,3 +253,80 @@ th {
 small {
     color: var(--mut)
 }
+/*-- Other thing -- */
+
+.hero {
+  min-height: calc(100vh - var(--nav-h));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1rem 2rem;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  width: min(850px, 92%);
+  margin-bottom: 3.5rem;
+  filter: drop-shadow(0 0 12px rgba(242, 34, 255, .45));
+  transition: transform .3s;
+}
+
+.LeftProject  { margin-right: auto; transform: rotate(-1.5deg); }
+.RightProject { margin-left: auto;  transform: rotate(1.5deg); }
+.project:hover { transform: rotate(0) scale(1.02); }
+
+.project-tab {
+  align-self: flex-start;
+  padding: .6rem 3rem .5rem;
+  background: linear-gradient(90deg, var(--neon-pink), #7a2bff);
+  color: #fff;
+  font: 700 1rem 'Orbitron', sans-serif;
+  clip-path: polygon(0 100%, 8% 0, 92% 0, 100% 100%);
+}
+.RightProject .project-tab { align-self: flex-end; }
+
+.project-body {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.5rem;
+  background: var(--panel);
+  border: 2px solid var(--neon-pink);
+  border-radius: 0 var(--radius) var(--radius) var(--radius);
+}
+.RightProject .project-body {
+  flex-direction: row-reverse;                          /* image à droite */
+  border-radius: var(--radius) 0 var(--radius) var(--radius);
+}
+.project-body img { width: 45%; border-radius: 12px; object-fit: cover; }
+.project-text { flex: 1; }
+.project-text p { margin: 0; }
+
+@media (max-width: 700px) {
+  .project-body,
+  .RightProject .project-body { flex-direction: column; }
+  .project-body img { width: 100%; }
+}
+
+.h1, .h2, .h3 {
+  margin: 0;
+  color: transparent;
+  font-family: 'Orbitron', sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  text-align: center;
+  background: black;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.h1 { font-size: clamp(2.2rem, 9vmin, 6rem); margin-top: 12vh; }
+.h2 { font-size: clamp(1.8rem, 7vmin, 4rem); }
+.h3 { font-size: clamp(1rem, 3vmin, 1.6rem); }
+
+.tagline {
+  margin: 1rem 0 0;
+  font: 700 clamp(.9rem, 2.5vmin, 1.3rem) 'Orbitron', sans-serif;
+  text-align: center;
+  text-shadow: 0 0 10px #000, 0 0 12px var(--neon-cyan);
+}
